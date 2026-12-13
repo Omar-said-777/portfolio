@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Responsive Breakpoints
+   Large Desktops, Laptops, Tablets, and Mobile Phones
+   ========================================================================== */
+
+/* Large Desktop Refinements */
+@media (min-width: 1440px) {
+    :root {
+        --container-max: 1260px;
+    }
+}
+
+/* Tablets & Compact Laptops (<= 1120px) */
+@media (max-width: 1120px) {
+    .primary-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablet Portrait & Small Laptops (<= 960px) */
+@media (max-width: 960px) {
+    .hero-section {
+        min-height: auto;
+        padding-top: calc(var(--header-height) + 2.25rem);
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .portrait-stage {
+        width: min(100%, 340px);
+    }
+
+    .portrait-badge {
+        inset-inline-start: 0;
+    }
+
+    .about-layout,
+    .testimonials-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Devices (<= 640px) */
+@media (max-width: 640px) {
+    :root {
+        --header-height: 68px;
+    }
+
+    .container {
+        width: min(100% - 1.75rem, var(--container-max));
+    }
+
+    .brand-name {
+        display: none;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-pillars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .timeline-wrapper {
+        padding-inline-start: 1.5rem;
+    }
+
+    .timeline-marker {
+        inset-inline-start: -1.5rem;
+    }
+
+    .experience-list {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid,
+    .services-grid,
+    .form-row-two {
+        grid-template-columns: 1fr;
+    }
+
+    .project-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .floating-top-btn {
+        bottom: 16px;
+        inset-inline-end: 16px;
+    }
+}
+
+/* Very Small Screens (<= 380px) */
+@media (max-width: 380px) {
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-pillars {
+        grid-template-columns: 1fr;
+    }
+}

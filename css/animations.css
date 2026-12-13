@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Animations & Subtle Micro-Interactions
+   GPU-composited transforms & opacity only, respecting prefers-reduced-motion
+   ========================================================================== */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinSlow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floatAmbient {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(18px, -22px, 0) scale(1.04);
+    }
+}
+
+@keyframes pulseDot {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.38);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+    }
+}
+
+/* Ambient Motion */
+.ambient-orb--one {
+    animation: floatAmbient 18s ease-in-out infinite;
+}
+
+.ambient-orb--two {
+    animation: floatAmbient 22s ease-in-out infinite reverse;
+}
+
+.portrait-ring--inner {
+    animation: spinSlow 46s linear infinite;
+}
+
+.status-dot {
+    animation: pulseDot 2.8s ease-out infinite;
+}
+
+/* Scroll Reveal System */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Subtle Hover Tilt Support (Desktop Pointer Only) */
+@media (hover: hover) and (pointer: fine) {
+    .tilt-card {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.3s ease,
+            box-shadow 0.35s ease;
+    }
+
+    .magnetic-btn {
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.25s ease,
+            color 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+}
+
+/* Respect User Reduced-Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .ambient-canvas {
+        display: none;
+    }
+}

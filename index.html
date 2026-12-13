@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="meta.title">Omar Said | Front-End Developer</title>
+    <meta name="description"
+        content="Portfolio of Omar Said, Front-End Developer specializing in modern, responsive, and high-performance websites built with clean HTML, CSS, and JavaScript." />
+    <meta name="author" content="Omar Said" />
+    <meta name="theme-color" content="#010736" id="meta-theme-color" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Omar Said | Front-End Developer" />
+    <meta property="og:description"
+        content="Building modern, responsive websites that help businesses improve their online presence." />
+    <meta property="og:image" content="assets/images/profile-omar.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/scorpion.png" />
+
+    <!-- Google Fonts: Plus Jakarta Sans, Cormorant Garamond (EN) & Cairo, Tajawal (AR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Prevent flash of incorrect theme or language direction before paint -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('portfolio-theme');
+                var theme = savedTheme === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', theme);
+                var metaTheme = document.getElementById('meta-theme-color');
+                if (metaTheme) {
+                    metaTheme.setAttribute('content', theme === 'light' ? '#EBE2CC' : '#010736');
+                }
+                var savedLang = localStorage.getItem('portfolio-lang');
+                var lang = savedLang === 'ar' ? 'ar' : 'en';
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+    <!-- Subtle Ambient Background Layer -->
+    <div class="ambient-layer" aria-hidden="true">
+        <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+        <div class="ambient-orb ambient-orb--one"></div>
+        <div class="ambient-orb ambient-orb--two"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand" aria-label="Omar Said — Home">
+                <span class="brand-mark">OS</span>
+                <span class="brand-name">Omar Said</span>
+            </a>
+
+            <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation"
+                data-i18n-aria="a11y.primaryNav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#education" class="nav-link" data-section="education"
+                            data-i18n="nav.education">Education</a></li>
+                    <li><a href="#experience" class="nav-link" data-section="experience"
+                            data-i18n="nav.experience">Experience</a></li>
+                    <li><a href="#skills" class="nav-link" data-section="skills" data-i18n="nav.skills">Skills</a></li>
+                    <li><a href="#projects" class="nav-link" data-section="projects"
+                            data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#testimonials" class="nav-link" data-section="testimonials"
+                            data-i18n="nav.testimonials">Testimonials</a></li>
+                    <li><a href="#services" class="nav-link" data-section="services"
+                            data-i18n="nav.services">Services</a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Get In
+                            Touch</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Language Switcher -->
+                <button type="button" id="lang-toggle" class="control-pill lang-toggle"
+                    aria-label="Switch language to Arabic" data-i18n-aria="a11y.toggleLanguage">
+                    <span class="lang-option" data-lang-code="en">EN</span>
+                    <span class="lang-divider" aria-hidden="true">/</span>
+                    <span class="lang-option" data-lang-code="ar">AR</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button type="button" id="theme-toggle" class="control-icon theme-toggle"
+                    aria-label="Switch to light mode" data-i18n-aria="a11y.toggleTheme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" id="menu-toggle" class="control-icon menu-toggle" aria-controls="mobile-drawer"
+                    aria-expanded="false" aria-label="Open navigation menu" data-i18n-aria="a11y.openMenu">
+                    <span class="hamburger-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true" hidden>
+        <div class="mobile-drawer-header">
+            <span class="brand-mark">OS</span>
+            <button type="button" id="menu-close" class="control-icon" aria-label="Close navigation menu"
+                data-i18n-aria="a11y.closeMenu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobile sections">
+            <ul class="mobile-nav-list">
+                <li><a href="#home" class="mobile-nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
+                <li><a href="#about" class="mobile-nav-link" data-section="about" data-i18n="nav.about">About</a></li>
+                <li><a href="#education" class="mobile-nav-link" data-section="education"
+                        data-i18n="nav.education">Education</a></li>
+                <li><a href="#experience" class="mobile-nav-link" data-section="experience"
+                        data-i18n="nav.experience">Experience</a></li>
+                <li><a href="#skills" class="mobile-nav-link" data-section="skills" data-i18n="nav.skills">Skills</a>
+                </li>
+                <li><a href="#projects" class="mobile-nav-link" data-section="projects"
+                        data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#testimonials" class="mobile-nav-link" data-section="testimonials"
+                        data-i18n="nav.testimonials">Testimonials</a></li>
+                <li><a href="#services" class="mobile-nav-link" data-section="services"
+                        data-i18n="nav.services">Services</a></li>
+                <li><a href="#contact" class="mobile-nav-link" data-section="contact" data-i18n="nav.contact">Get In
+                        Touch</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-drawer-footer">
+            <a href="#contact" class="btn btn-primary btn-full" data-i18n="hero.ctaPrimary">Let's Work Together</a>
+        </div>
+    </aside>
+
+    <main id="main-content">
+        <!-- =========================================================
+             SECTION 1: HOME (HERO)
+             ========================================================= -->
+        <section id="home" class="section hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content reveal-item">
+                    <div class="hero-eyebrow">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="hero.role">Front-End Developer</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="hero-greeting" data-i18n="hero.greeting">I'm</span>
+                        <span class="hero-name">Omar Said</span>
+                        <span class="hero-headline-sub" data-i18n="hero.headline">
+                            Crafting modern, responsive websites that elevate your business online.
+                        </span>
+                    </h1>
+
+                    <p class="hero-description" data-i18n="hero.intro">
+                        I design and engineer clean, fast, and accessible web interfaces with HTML5, CSS3, and
+                        JavaScript—helping businesses stand out with a refined digital presence.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary magnetic-btn">
+                            <span data-i18n="hero.ctaPrimary">Let's Work Together</span>
+                            <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <a href="#projects" class="btn btn-outline">
+                            <span data-i18n="hero.ctaSecondary">Explore My Projects</span>
+                        </a>
+                    </div>
+
+                    <ul class="hero-pillars" aria-label="Core engineering focus">
+                        <li class="pillar-item">
+                            <img src="assets/icons/clean-code.png" alt="" class="pillar-icon" loading="eager" />
+                            <span data-i18n="pillars.cleanCode">Clean Code</span>
+                        </li>
+                        <li class="pillar-item">
+                            <img src="assets/icons/responsive-design.png" alt="" class="pillar-icon" loading="eager" />
+                            <span data-i18n="pillars.responsive">Responsive Design</span>
+                        </li>
+                        <li class="pillar-item">
+                            <img src="assets/icons/modern-design.png" alt="" class="pillar-icon" loading="eager" />
+                            <span data-i18n="pillars.modernUi">Modern UI</span>
+                        </li>
+                        <li class="pillar-item">
+                            <img src="assets/icons/performance.png" alt="" class="pillar-icon" loading="eager" />
+                            <span data-i18n="pillars.performance">Fast Performance</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal-item" data-delay="120">
+                    <div class="portrait-stage">
+                        <div class="portrait-ring portrait-ring--outer" aria-hidden="true"></div>
+                        <div class="portrait-ring portrait-ring--inner" aria-hidden="true"></div>
+                        <div class="portrait-backdrop" aria-hidden="true"></div>
+                        <div class="portrait-frame">
+                            <img src="assets/images/profile-omar.png" alt="Portrait of Omar Said, Front-End Developer"
+                                data-i18n-alt="hero.portraitAlt" class="portrait-image" width="760" height="1140" />
+                            <div class="portrait-fade" aria-hidden="true"></div>
+                        </div>
+                        <div class="portrait-badge">
+                            <span class="portrait-badge-title">Omar Said</span>
+                            <span class="portrait-badge-sub" data-i18n="hero.role">Front-End Developer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: ABOUT
+             ========================================================= -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">01</span>
+                    <div>
+                        <p class="section-label" data-i18n="about.label">About Me</p>
+                        <h2 class="section-title" data-i18n="about.title">
+                            Front-End Developer focused on modern web experiences
+                        </h2>
+                    </div>
+                </header>
+
+                <div class="about-layout">
+                    <div class="about-main surface-card reveal-item">
+                        <p class="about-lead" data-i18n="about.bio1">
+                            I'm a Front-End Developer who builds modern, responsive websites using HTML, CSS, and
+                            JavaScript.
+                        </p>
+                        <p class="about-body" data-i18n="about.bio2">
+                            I focus on clean and maintainable code, responsive web design, modern user interfaces,
+                            smooth user experiences, and strong performance and usability—creating websites that are
+                            simple, fast, and easy to use across every device.
+                        </p>
+
+                        <div class="about-focus-grid">
+                            <div class="focus-chip">
+                                <span class="focus-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.focus1">Clean &amp; Maintainable Code</span>
+                            </div>
+                            <div class="focus-chip">
+                                <span class="focus-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.focus2">Responsive Web Design</span>
+                            </div>
+                            <div class="focus-chip">
+                                <span class="focus-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.focus3">Modern User Interfaces</span>
+                            </div>
+                            <div class="focus-chip">
+                                <span class="focus-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.focus4">Smooth User Experiences</span>
+                            </div>
+                            <div class="focus-chip">
+                                <span class="focus-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.focus5">Performance &amp; Usability</span>
+                            </div>
+                        </div>
+
+                        <blockquote class="about-quote">
+                            <p class="quote-eyebrow" data-i18n="about.valueLabel">What I Value</p>
+                            <p class="quote-heading" data-i18n="about.valueTitle">Built for people, not just screens</p>
+                            <p class="quote-text" data-i18n="about.valueQuote">
+                                I believe a good website should look great, work smoothly, and make it easy for users to
+                                find what they need.
+                            </p>
+                        </blockquote>
+                    </div>
+
+                    <div class="about-approach surface-card reveal-item" data-delay="100">
+                        <p class="card-kicker" data-i18n="about.approachLabel">Development Approach</p>
+                        <ol class="approach-list">
+                            <li class="approach-item">
+                                <span class="approach-num">01</span>
+                                <div class="approach-copy">
+                                    <h3 data-i18n="about.step1Title">Understand the Goal</h3>
+                                    <p data-i18n="about.step1Desc">
+                                        I first understand the business, the audience, and what the website needs to
+                                        achieve.
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="approach-item">
+                                <span class="approach-num">02</span>
+                                <div class="approach-copy">
+                                    <h3 data-i18n="about.step2Title">Build the Experience</h3>
+                                    <p data-i18n="about.step2Desc">
+                                        I create a clean, responsive interface that works smoothly across different
+                                        screen sizes.
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="approach-item">
+                                <span class="approach-num">03</span>
+                                <div class="approach-copy">
+                                    <h3 data-i18n="about.step3Title">Refine &amp; Deliver</h3>
+                                    <p data-i18n="about.step3Desc">
+                                        I test the website, fix responsive issues, and make sure everything is ready to
+                                        use.
+                                    </p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: EDUCATION
+             ========================================================= -->
+        <section id="education" class="section education-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">02</span>
+                    <div>
+                        <p class="section-label" data-i18n="education.label">Academic Background</p>
+                        <h2 class="section-title" data-i18n="education.title">Education</h2>
+                    </div>
+                </header>
+
+                <div class="timeline-wrapper">
+                    <article class="education-card surface-card reveal-item">
+                        <div class="timeline-marker" aria-hidden="true">
+                            <span class="marker-core"></span>
+                        </div>
+                        <div class="education-content">
+                            <div class="education-top">
+                                <div>
+                                    <span class="meta-badge" data-i18n="education.degreeBadge">Academic
+                                        Foundation</span>
+                                    <h3 class="education-field" data-i18n="education.field">
+                                        Computer Science with Aviation Applications
+                                    </h3>
+                                </div>
+                                <div class="education-university">
+                                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                    </svg>
+                                    <span data-i18n="education.university">Zagazig National University</span>
+                                </div>
+                            </div>
+
+                            <div class="education-details">
+                                <div class="detail-row">
+                                    <span class="detail-label" data-i18n="education.specializationLabel">
+                                        Specialization
+                                    </span>
+                                    <span class="detail-value" data-i18n="education.specialization">
+                                        Aviation Information Systems
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: EXPERIENCE
+             ========================================================= -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">03</span>
+                    <div>
+                        <p class="section-label" data-i18n="experience.label">Practical Background</p>
+                        <h2 class="section-title" data-i18n="experience.title">Experience</h2>
+                    </div>
+                </header>
+
+                <article class="experience-card surface-card reveal-item">
+                    <div class="experience-header">
+                        <div>
+                            <h3 class="experience-role" data-i18n="experience.position">Front-End Developer</h3>
+                            <p class="experience-summary" data-i18n="experience.summary">
+                                Hands-on practical experience delivering responsive websites, clean user interfaces, and
+                                freelance web projects.
+                            </p>
+                        </div>
+                        <span class="experience-duration" data-i18n="experience.duration">Less than 1 year</span>
+                    </div>
+
+                    <ul class="experience-list">
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp1">Developing responsive websites</span>
+                        </li>
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp2">Building modern user interfaces using HTML, CSS, and
+                                JavaScript</span>
+                        </li>
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp3">Creating landing pages and business websites</span>
+                        </li>
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp4">Working on freelance and practical projects</span>
+                        </li>
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp5">Fixing layout and responsiveness issues</span>
+                        </li>
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp6">Improving website design and user experience</span>
+                        </li>
+                        <li class="experience-item">
+                            <span class="check-mark" aria-hidden="true"></span>
+                            <span data-i18n="experience.resp7">Writing clean and maintainable code</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: SKILLS
+             ========================================================= -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">04</span>
+                    <div>
+                        <p class="section-label" data-i18n="skills.label">My Skills</p>
+                        <h2 class="section-title" data-i18n="skills.title">Technologies &amp; Capabilities</h2>
+                    </div>
+                </header>
+
+                <div class="skills-categories">
+                    <!-- Category 1: Front-End Development -->
+                    <div class="skill-category reveal-item">
+                        <h3 class="category-title" data-i18n="skills.catFrontend">Front-End Development</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                                        <path d="M16.5 7.5H8l.3 3.5h7.9l-.6 5.5L12 17.5l-3.6-1-.2-2.2"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">HTML5</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                                        <path d="M7.5 7.5h9l-.5 4.5H9l.3 3.5 2.7.8 2.7-.8.2-1.8"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">CSS3</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                                        <path d="M10 11v5a1.5 1.5 0 0 1-3 0"></path>
+                                        <path d="M17 11.5c-.6-.4-1.3-.5-2-.2-.9.3-1.2 1.3-.4 1.9l1.8 1.1c.8.5.6 1.7-.4 2-.8.3-1.7.1-2.3-.4"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">JavaScript</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="2"></circle>
+                                        <ellipse cx="12" cy="12" rx="9" ry="3.8"></ellipse>
+                                        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"></ellipse>
+                                        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"></ellipse>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">React</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path>
+                                        <path d="M9.5 8h3.2a2 2 0 0 1 0 4H9.5V8z"></path>
+                                        <path d="M9.5 12h3.7a2.1 2.1 0 0 1 0 4.2H9.5V12z"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Tools & Version Control -->
+                    <div class="skill-category reveal-item" data-delay="90">
+                        <h3 class="category-title" data-i18n="skills.catTools">Tools &amp; Version Control</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="6" cy="6" r="2.2"></circle>
+                                        <circle cx="18" cy="8" r="2.2"></circle>
+                                        <circle cx="6" cy="18" r="2.2"></circle>
+                                        <path d="M6 8.2v7.6"></path>
+                                        <path d="M18 10.2c0 3.5-3 4.8-12 4.8"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Git</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Python & Data -->
+                    <div class="skill-category reveal-item" data-delay="160">
+                        <h3 class="category-title" data-i18n="skills.catData">Programming &amp; Data</h3>
+                        <div class="skill-grid">
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3c-3 0-4 1.2-4 3v2h4v1H6.5C4.6 9 3.5 10.3 3.5 12.5S4.6 16 6.5 16H8v-2c0-1.7 1.3-3 3-3h4c1.2 0 2-.8 2-2V6c0-1.8-1.4-3-5-3z"></path>
+                                        <path d="M12 21c3 0 4-1.2 4-3v-2h-4v-1h5.5c1.9 0 3-1.3 3-3.5S19.4 8 17.5 8H16v2c0 1.7-1.3 3-3 3H9c-1.2 0-2 .8-2 2v3c0 1.8 1.4 3 5 3z"></path>
+                                        <circle cx="10" cy="6" r=".6" fill="currentColor"></circle>
+                                        <circle cx="14" cy="18" r=".6" fill="currentColor"></circle>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Python</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="5" cy="7" r="2"></circle>
+                                        <circle cx="5" cy="17" r="2"></circle>
+                                        <circle cx="12" cy="12" r="2.2"></circle>
+                                        <circle cx="19" cy="7" r="2"></circle>
+                                        <circle cx="19" cy="17" r="2"></circle>
+                                        <path d="m6.8 8 3.4 2.8"></path>
+                                        <path d="m6.8 16 3.4-2.8"></path>
+                                        <path d="m13.8 10.8 3.4-2.8"></path>
+                                        <path d="m13.8 13.2 3.4 2.8"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Machine Learning</span>
+                            </div>
+
+                            <div class="skill-tile">
+                                <span class="skill-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18"></path>
+                                        <path d="M7 15v3"></path>
+                                        <path d="M11 11v7"></path>
+                                        <path d="M15 8v10"></path>
+                                        <path d="M19 5v13"></path>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 6: PROJECTS
+             ========================================================= -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">05</span>
+                    <div>
+                        <p class="section-label" data-i18n="projects.label">Featured Projects</p>
+                        <h2 class="section-title" data-i18n="projects.title">Selected Works</h2>
+                    </div>
+                </header>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Cafe Website -->
+                    <article class="project-card surface-card tilt-card reveal-item">
+                        <div class="project-media">
+                            <img src="assets/images/project-cafe.jpg"
+                                alt="Cafe Website responsive web interface screenshot"
+                                data-i18n-alt="projects.cafe.alt" loading="lazy" width="1200" height="750" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title" data-i18n="projects.cafe.title">Cafe Website</h3>
+                            <p class="project-desc" data-i18n="projects.cafe.desc">
+                                A modern and responsive café website built with HTML, CSS, and JavaScript, featuring a
+                                clean interface, smooth interactions, and a visually engaging design.
+                            </p>
+                            <div class="project-footer">
+                                <ul class="tech-tags" aria-label="Technologies used">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                                <a href="https://cafe-website-psi-teal.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-demo">
+                                    <span data-i18n="projects.liveDemo">Live Demo</span>
+                                    <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Digital Bank Landing Page -->
+                    <article class="project-card surface-card tilt-card reveal-item" data-delay="70">
+                        <div class="project-media">
+                            <img src="assets/images/project-digitalbank.jpg"
+                                alt="Digital Bank Landing Page screenshot"
+                                data-i18n-alt="projects.digitalbank.alt" loading="lazy" width="1200" height="750" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title" data-i18n="projects.digitalbank.title">Digital Bank Landing Page
+                            </h3>
+                            <p class="project-desc" data-i18n="projects.digitalbank.desc">
+                                A modern and responsive digital banking landing page featuring a clean interface,
+                                intuitive navigation, service highlights, latest articles, and a fully responsive layout
+                                optimized for all screen sizes.
+                            </p>
+                            <div class="project-footer">
+                                <ul class="tech-tags" aria-label="Technologies used">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                                <a href="https://digitalbank-landing-page-master-five.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-demo">
+                                    <span data-i18n="projects.liveDemo">Live Demo</span>
+                                    <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Hotel Booking Website -->
+                    <article class="project-card surface-card tilt-card reveal-item" data-delay="140">
+                        <div class="project-media">
+                            <img src="assets/images/project-hotel.jpg"
+                                alt="Hotel Booking Website preview screenshot"
+                                data-i18n-alt="projects.hotel.alt" loading="lazy" width="1200" height="815" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title" data-i18n="projects.hotel.title">Hotel Booking Website</h3>
+                            <p class="project-desc" data-i18n="projects.hotel.desc">
+                                A premium hotel booking website with a fully responsive layout and smooth booking
+                                experience.
+                            </p>
+                            <div class="project-footer">
+                                <ul class="tech-tags" aria-label="Technologies used">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                                <a href="https://hotel-booking-confirmation-page-mai-xi.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-demo">
+                                    <span data-i18n="projects.liveDemo">Live Demo</span>
+                                    <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Leon Studio -->
+                    <article class="project-card surface-card tilt-card reveal-item">
+                        <div class="project-media">
+                            <img src="assets/images/project-leon.jpg"
+                                alt="Leon Studio digital agency landing page screenshot"
+                                data-i18n-alt="projects.leon.alt" loading="lazy" width="1200" height="750" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title" data-i18n="projects.leon.title">Leon Studio</h3>
+                            <p class="project-desc" data-i18n="projects.leon.desc">
+                                A modern digital agency landing page focused on premium UI, animations and responsive
+                                design.
+                            </p>
+                            <div class="project-footer">
+                                <ul class="tech-tags" aria-label="Technologies used">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                                <a href="https://leon-studio.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-sm btn-demo">
+                                    <span data-i18n="projects.liveDemo">Live Demo</span>
+                                    <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Kasper -->
+                    <article class="project-card surface-card tilt-card reveal-item" data-delay="70">
+                        <div class="project-media">
+                            <img src="assets/images/project-kasper.jpg"
+                                alt="Kasper responsive business website screenshot"
+                                data-i18n-alt="projects.kasper.alt" loading="lazy" width="1200" height="750" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title" data-i18n="projects.kasper.title">Kasper</h3>
+                            <p class="project-desc" data-i18n="projects.kasper.desc">
+                                A responsive business website built from a professional Figma-inspired layout with clean
+                                UI.
+                            </p>
+                            <div class="project-footer">
+                                <ul class="tech-tags" aria-label="Technologies used">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                                <a href="https://kasper-blond-alpha.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-demo">
+                                    <span data-i18n="projects.liveDemo">Live Demo</span>
+                                    <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Link Blog -->
+                    <article class="project-card surface-card tilt-card reveal-item" data-delay="140">
+                        <div class="project-media">
+                            <img src="assets/images/project-linkblog.jpg"
+                                alt="Link Blog responsive reading website screenshot"
+                                data-i18n-alt="projects.linkblog.alt" loading="lazy" width="1200" height="750" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title" data-i18n="projects.linkblog.title">Link Blog</h3>
+                            <p class="project-desc" data-i18n="projects.linkblog.desc">
+                                A clean and responsive blog website designed for reading, content and modern typography.
+                            </p>
+                            <div class="project-footer">
+                                <ul class="tech-tags" aria-label="Technologies used">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                </ul>
+                                <a href="https://project-one-coral-xi.vercel.app/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-demo">
+                                    <span data-i18n="projects.liveDemo">Live Demo</span>
+                                    <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 7: TESTIMONIALS (DYNAMIC + SUBMISSION)
+             ========================================================= -->
+        <section id="testimonials" class="section testimonials-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">06</span>
+                    <div>
+                        <p class="section-label" data-i18n="testimonials.label">Client Feedback</p>
+                        <h2 class="section-title" data-i18n="testimonials.title">Testimonials</h2>
+                    </div>
+                </header>
+
+                <div class="testimonials-layout">
+                    <!-- Dynamic Approved Testimonials List -->
+                    <div class="testimonials-feed surface-card reveal-item">
+                        <div class="feed-header">
+                            <h3 class="feed-title" data-i18n="testimonials.feedTitle">Approved Reviews</h3>
+                            <p class="feed-subtitle" data-i18n="testimonials.feedSubtitle">
+                                Verified feedback shared by clients and collaborators.
+                            </p>
+                        </div>
+
+                        <div id="testimonials-list" class="testimonials-list" aria-live="polite">
+                            <!-- Loading state populated & replaced dynamically by testimonials.js -->
+                            <div class="state-box state-loading">
+                                <span class="spinner" aria-hidden="true"></span>
+                                <span data-i18n="testimonials.loading">Loading testimonials...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Public Testimonial Submission Form -->
+                    <div class="testimonial-form-card surface-card reveal-item" data-delay="100">
+                        <h3 class="form-card-title" data-i18n="testimonials.formTitle">Share Your Experience</h3>
+                        <p class="form-card-desc" data-i18n="testimonials.formDesc">
+                            Worked with me on a project? Leave your feedback below. Reviews are published after
+                            verification.
+                        </p>
+
+                        <form id="testimonial-form" class="portfolio-form" novalidate>
+                            <!-- Honeypot field for spam bots -->
+                            <div class="honeypot-field" aria-hidden="true">
+                                <label for="testimonial-website">Website</label>
+                                <input type="text" id="testimonial-website" name="website" tabindex="-1"
+                                    autocomplete="off" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="testimonial-name" class="form-label">
+                                    <span data-i18n="testimonials.nameLabel">Client Name</span>
+                                    <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <input type="text" id="testimonial-name" name="client_name" class="form-input"
+                                    required maxlength="100" autocomplete="name" placeholder="Your full name"
+                                    data-i18n-placeholder="testimonials.namePlaceholder" />
+                                <p class="field-error" id="testimonial-name-error" role="alert"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="testimonial-email" class="form-label">
+                                    <span data-i18n="testimonials.emailLabel">Email Address</span>
+                                    <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <input type="email" id="testimonial-email" name="client_email" class="form-input"
+                                    required maxlength="160" autocomplete="email" placeholder="you@example.com"
+                                    data-i18n-placeholder="testimonials.emailPlaceholder" />
+                                <p class="field-hint" data-i18n="testimonials.emailPrivacy">
+                                    Your email address remains private and will never be displayed publicly.
+                                </p>
+                                <p class="field-error" id="testimonial-email-error" role="alert"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="testimonial-message" class="form-label">
+                                    <span data-i18n="testimonials.messageLabel">Message</span>
+                                    <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <textarea id="testimonial-message" name="message" class="form-input form-textarea"
+                                    rows="4" required minlength="10" maxlength="1000"
+                                    placeholder="Share your experience working together..."
+                                    data-i18n-placeholder="testimonials.messagePlaceholder"></textarea>
+                                <p class="field-error" id="testimonial-message-error" role="alert"></p>
+                            </div>
+
+                            <div id="testimonial-form-status" class="form-status" role="status" aria-live="polite"
+                                hidden></div>
+
+                            <button type="submit" id="testimonial-submit" class="btn btn-primary btn-full">
+                                <span class="btn-label" data-i18n="testimonials.submit">Submit Testimonial</span>
+                                <span class="btn-spinner" aria-hidden="true" hidden></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 8: SERVICES
+             ========================================================= -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">07</span>
+                    <div>
+                        <p class="section-label" data-i18n="services.label">What I Can Build</p>
+                        <h2 class="section-title" data-i18n="services.title">How I Can Help</h2>
+                    </div>
+                </header>
+
+                <div class="services-grid">
+                    <article class="service-card surface-card reveal-item">
+                        <div class="service-top">
+                            <span class="service-num">01</span>
+                            <span class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                    <path d="M3 9h18"></path>
+                                    <path d="M8 14h5"></path>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3 class="service-title" data-i18n="services.s1Title">Landing Pages</h3>
+                        <p class="service-desc" data-i18n="services.s1Desc">
+                            Build focused landing pages that clearly present businesses, products, and services.
+                        </p>
+                        <a href="#contact" class="service-cta">
+                            <span data-i18n="services.cta">Discuss a Project</span>
+                            <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card surface-card reveal-item" data-delay="90">
+                        <div class="service-top">
+                            <span class="service-num">02</span>
+                            <span class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="14" height="12" rx="2"></rect>
+                                    <rect x="14" y="9" width="8" height="11" rx="1.5"></rect>
+                                    <path d="M6 20h6"></path>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3 class="service-title" data-i18n="services.s2Title">Responsive Websites</h3>
+                        <p class="service-desc" data-i18n="services.s2Desc">
+                            Build modern websites that work smoothly across mobile, tablet, and desktop screens.
+                        </p>
+                        <a href="#contact" class="service-cta">
+                            <span data-i18n="services.cta">Discuss a Project</span>
+                            <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card surface-card reveal-item" data-delay="180">
+                        <div class="service-top">
+                            <span class="service-num">03</span>
+                            <span class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m12 3 1.9 3.8 4.2.6-3 3 .7 4.2-3.8-2-3.8 2 .7-4.2-3-3 4.2-.6z"></path>
+                                    <path d="M5 19h14"></path>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3 class="service-title" data-i18n="services.s3Title">Website Fixes &amp; Redesign</h3>
+                        <p class="service-desc" data-i18n="services.s3Desc">
+                            Improve existing websites by fixing responsiveness issues, layout problems, and outdated
+                            interfaces.
+                        </p>
+                        <a href="#contact" class="service-cta">
+                            <span data-i18n="services.cta">Discuss a Project</span>
+                            <svg class="btn-arrow rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 9: GET IN TOUCH
+             ========================================================= -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <header class="section-header reveal-item">
+                    <span class="section-index" aria-hidden="true">08</span>
+                    <div>
+                        <p class="section-label" data-i18n="contact.label">Get In Touch</p>
+                        <h2 class="section-title" data-i18n="contact.title">Need a website for your business?</h2>
+                    </div>
+                </header>
+
+                <div class="contact-layout">
+                    <div class="contact-info-panel surface-card reveal-item">
+                        <p class="contact-intro" data-i18n="contact.intro">
+                            Tell me what you need, and let's build something refined, responsive, and effective for your
+                            business.
+                        </p>
+
+                        <div class="contact-channels">
+                            <a href="mailto:os631496@gmail.com" class="channel-card" target="_blank"
+                                rel="noopener noreferrer">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </span>
+                                <div class="channel-copy">
+                                    <span class="channel-label" data-i18n="contact.emailLabel">Email</span>
+                                    <span class="channel-value">os631496@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <a href="https://wa.me/201096210304?text=Hello%20Omar%2C%20I'm%20interested%20in%20your%20work."
+                                class="channel-card" target="_blank" rel="noopener noreferrer">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                    </svg>
+                                </span>
+                                <div class="channel-copy">
+                                    <span class="channel-label" data-i18n="contact.whatsappLabel">WhatsApp</span>
+                                    <span class="channel-value" dir="ltr">+20 1096210304</span>
+                                </div>
+                            </a>
+
+                            <a href="https://github.com/Omar-said-777" class="channel-card" target="_blank"
+                                rel="noopener noreferrer">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <div class="channel-copy">
+                                    <span class="channel-label">GitHub</span>
+                                    <span class="channel-value">Omar-said-777</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="contact-direct-cta">
+                            <a href="https://wa.me/201096210304?text=Hello%20Omar%2C%20I'm%20interested%20in%20your%20work."
+                                class="btn btn-outline btn-full" target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="contact.whatsappCta">Message on WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-panel surface-card reveal-item" data-delay="100">
+                        <h3 class="form-card-title" data-i18n="contact.formTitle">Send a Message</h3>
+                        <p class="form-card-desc" data-i18n="contact.formDesc">
+                            Share your project details and I will respond promptly.
+                        </p>
+
+                        <form id="contact-form" class="portfolio-form" novalidate>
+                            <!-- Honeypot field for spam protection -->
+                            <div class="honeypot-field" aria-hidden="true">
+                                <label for="contact-company">Company</label>
+                                <input type="text" id="contact-company" name="company" tabindex="-1" autocomplete="off" />
+                            </div>
+
+                            <div class="form-row-two">
+                                <div class="form-group">
+                                    <label for="contact-name" class="form-label">
+                                        <span data-i18n="contact.nameLabel">Your Name</span>
+                                        <span class="required-star" aria-hidden="true">*</span>
+                                    </label>
+                                    <input type="text" id="contact-name" name="name" class="form-input" required
+                                        maxlength="100" autocomplete="name" placeholder="Your full name"
+                                        data-i18n-placeholder="contact.namePlaceholder" />
+                                    <p class="field-error" id="contact-name-error" role="alert"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-email" class="form-label">
+                                        <span data-i18n="contact.formEmailLabel">Email Address</span>
+                                        <span class="required-star" aria-hidden="true">*</span>
+                                    </label>
+                                    <input type="email" id="contact-email" name="email" class="form-input" required
+                                        maxlength="160" autocomplete="email" placeholder="you@example.com"
+                                        data-i18n-placeholder="contact.emailPlaceholder" />
+                                    <p class="field-error" id="contact-email-error" role="alert"></p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-subject" class="form-label">
+                                    <span data-i18n="contact.subjectLabel">Subject</span>
+                                    <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <input type="text" id="contact-subject" name="subject" class="form-input" required
+                                    maxlength="140" placeholder="Landing page, responsive redesign, etc."
+                                    data-i18n-placeholder="contact.subjectPlaceholder" />
+                                <p class="field-error" id="contact-subject-error" role="alert"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-message" class="form-label">
+                                    <span data-i18n="contact.messageLabel">Project Details</span>
+                                    <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <textarea id="contact-message" name="message" class="form-input form-textarea" rows="4"
+                                    required minlength="10" maxlength="2000"
+                                    placeholder="Tell me about your website goals, timeline, and requirements..."
+                                    data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+                                <p class="field-error" id="contact-message-error" role="alert"></p>
+                            </div>
+
+                            <div id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden>
+                            </div>
+
+                            <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
+                                <span class="btn-label" data-i18n="contact.submit">Send Message</span>
+                                <span class="btn-spinner" aria-hidden="true" hidden></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-top">
+            <div class="footer-brand">
+                <a href="#home" class="brand">
+                    <span class="brand-mark">OS</span>
+                    <span class="brand-name">Omar Said</span>
+                </a>
+                <p class="footer-role" data-i18n="hero.role">Front-End Developer</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation" data-i18n-aria="a11y.footerNav">
+                <a href="#home" data-i18n="nav.home">Home</a>
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#skills" data-i18n="nav.skills">Skills</a>
+                <a href="#projects" data-i18n="nav.projects">Projects</a>
+                <a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a>
+                <a href="#services" data-i18n="nav.services">Services</a>
+                <a href="#contact" data-i18n="nav.contact">Get In Touch</a>
+            </nav>
+        </div>
+
+        <div class="container footer-bottom">
+            <p class="footer-copy" data-i18n="footer.copy">
+                © 2026 Omar Said. All rights reserved.
+            </p>
+            <a href="#home" class="footer-top-link">
+                <span data-i18n="footer.backToTop">Back to top</span>
+                <span aria-hidden="true">↑</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" id="back-to-top-btn" class="floating-top-btn" aria-label="Back to top"
+        data-i18n-aria="footer.backToTop" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+        </svg>
+    </button>
+
+    <!-- Modular Vanilla JS -->
+    <script defer src="js/config.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/animations.js"></script>
+    <script defer src="js/testimonials.js"></script>
+    <script defer src="js/contact.js"></script>
+    <script defer src="js/main.js"></script>
+</body>
+
+</html>

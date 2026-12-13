@@ -1,0 +1,11 @@
+# Supabase Local / CLI Project Configuration
+project_id = "omar-said-portfolio"
+
+[functions.submit-testimonial]
+verify_jwt = false
+
+[functions.moderate-testimonial]
+verify_jwt = false
+
+[functions.submit-contact]
+verify_jwt = false
