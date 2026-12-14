@@ -24,9 +24,9 @@
 
     window.PortfolioConfig = {
         // Supabase Dashboard -> Project Settings -> Data API -> Project URL
-        supabaseUrl: '',
+        supabaseUrl: 'https://zfpbhqcxemzmwqpkkhgu.supabase.co',
         // Supabase Dashboard -> Project Settings -> API Keys -> Publishable key (sb_publishable_...) or legacy anon key
-        supabaseAnonKey: '',
+        supabaseAnonKey: 'sb_publishable_dIUoAnw2iiVhQhRXXOp4Hw_qU1I1tFs',
 
         hasForbiddenSecretKey: function () {
             var key = String(this.supabaseAnonKey || '').trim();
