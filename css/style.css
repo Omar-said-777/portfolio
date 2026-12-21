@@ -1323,11 +1323,36 @@ html[lang="ar"] .category-title {
     gap: 1.5rem;
 }
 
+.projects-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.projects-actions[hidden] {
+    display: none;
+}
+
+.projects-page-header {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.project-load-error {
+    margin-top: 1.5rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
 .project-card {
     display: flex;
     flex-direction: column;
     overflow: hidden;
     will-change: transform;
+}
+
+.project-card[hidden] {
+    display: none;
 }
 
 .project-card:hover {

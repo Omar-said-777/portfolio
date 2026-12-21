@@ -106,10 +106,19 @@
                 label: 'Featured Projects',
                 title: 'Selected Works',
                 liveDemo: 'Live Demo',
+                viewAll: 'View All Projects',
+                allTitle: 'All Projects',
+                backHome: 'Back to Home',
+                loadError: 'Projects could not be loaded. Please try again later.',
+                restaurant: {
+                    title: 'Restaurant Website – Mashwiyat Al Aseel',
+                    alt: 'Mashwiyat Al Aseel restaurant website screenshot',
+                    desc: 'A modern and responsive restaurant website featuring an interactive menu, elegant design, and easy WhatsApp ordering.'
+                },
                 cafe: {
                     title: 'Cafe Website',
                     alt: 'Cafe Website responsive web interface screenshot',
-                    desc: 'A modern and responsive café website built with HTML, CSS, and JavaScript, featuring a clean interface, smooth interactions, and a visually engaging design.'
+                    desc: 'A modern and responsive restaurant website featuring a clean interface, interactive menu, smooth interactions, and a visually engaging design.'
                 },
                 digitalbank: {
                     title: 'Digital Bank Landing Page',
@@ -309,6 +318,15 @@
                 label: 'مشاريع مختارة',
                 title: 'أبرز الأعمال',
                 liveDemo: 'معاينة مباشرة',
+                viewAll: 'عرض كل المشاريع',
+                allTitle: 'جميع المشاريع',
+                backHome: 'العودة إلى الرئيسية',
+                loadError: 'تعذر تحميل المشاريع. يرجى المحاولة مرة أخرى لاحقًا.',
+                restaurant: {
+                    title: 'موقع مطعم مشويات الأصيل',
+                    alt: 'لقطة شاشة لموقع مطعم مشويات الأصيل',
+                    desc: 'موقع مطعم عصري ومتجاوب يتميز بقائمة طعام تفاعلية وتصميم أنيق وسهولة الطلب عبر واتساب.'
+                },
                 cafe: {
                     title: 'موقع كافيه (Cafe Website)',
                     alt: 'لقطة شاشة لواجهة موقع Cafe Website المتجاوب',
@@ -477,7 +495,8 @@
             }
         });
 
-        document.title = translateKey('meta.title', activeLang);
+        var titleKey = document.documentElement.getAttribute('data-title-i18n') || 'meta.title';
+        document.title = translateKey(titleKey, activeLang);
     }
 
     function setLanguage(lang, persist) {
