@@ -1,3 +1,6 @@
+
+const PRODUCTION_ORIGIN = "https://portfolio-omar-said.vercel.app";
+
 function normalizeOrigin(value: string): string {
     return value.trim().replace(/\/+$/, "");
 }
@@ -14,25 +17,24 @@ export function getCorsHeaders(req: Request): Record<string, string> {
         .filter(Boolean);
 
     const requestOrigin = normalizeOrigin(req.headers.get("origin") || "");
+    const allowList = new Set(
+        [PRODUCTION_ORIGIN, siteUrl, ...extraOrigins].filter(Boolean),
+    );
 
-    let allowOrigin = "*";
-    if (siteUrl || extraOrigins.length > 0) {
-        const allowList = [siteUrl, ...extraOrigins].filter(Boolean);
-        if (requestOrigin && (allowList.includes(requestOrigin) || isLocalDevOrigin(requestOrigin))) {
-            allowOrigin = requestOrigin;
-        } else {
-            allowOrigin = siteUrl || allowList[0];
-        }
-    } else if (requestOrigin) {
-        allowOrigin = requestOrigin;
-    }
-
-    return {
-        "Access-Control-Allow-Origin": allowOrigin,
+    const headers: Record<string, string> = {
         "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
         "Access-Control-Allow-Methods": "POST, OPTIONS",
         "Vary": "Origin",
     };
+
+    if (
+        requestOrigin &&
+        (allowList.has(requestOrigin) || isLocalDevOrigin(requestOrigin))
+    ) {
+        headers["Access-Control-Allow-Origin"] = requestOrigin;
+    }
+
+    return headers;
 }
 
 export function jsonResponse(
