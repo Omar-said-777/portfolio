@@ -33,6 +33,10 @@
                 services: 'Services',
                 contact: 'Get In Touch'
             },
+            notFound: {
+                title: 'Page Not Found',
+                message: "We couldn't find the page you're looking for. It may have moved or no longer exists."
+            },
             hero: {
                 role: 'Front-End Developer',
                 greeting: "I'm",
@@ -118,7 +122,7 @@
                 cafe: {
                     title: 'Cafe Website',
                     alt: 'Cafe Website responsive web interface screenshot',
-                    desc: 'A modern and responsive restaurant website featuring a clean interface, interactive menu, smooth interactions, and a visually engaging design.'
+                    desc: 'The cafe features a curated coffee menu and a warm, inviting visual style, with clear opening hours and location details.'
                 },
                 digitalbank: {
                     title: 'Digital Bank Landing Page',
@@ -245,6 +249,10 @@
                 services: 'الخدمات',
                 contact: 'تواصل معي'
             },
+            notFound: {
+                title: 'الصفحة غير موجودة',
+                message: 'عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها. ربما تم نقلها أو لم تعد متاحة.'
+            },
             hero: {
                 role: 'مطوّر واجهات أمامية (Front-End Developer)',
                 greeting: 'أنا',
@@ -330,7 +338,7 @@
                 cafe: {
                     title: 'موقع كافيه (Cafe Website)',
                     alt: 'لقطة شاشة لواجهة موقع Cafe Website المتجاوب',
-                    desc: 'موقع كافيه عصري ومتجاوب تم بناؤه باستخدام HTML وCSS وJavaScript، يتميز بواجهة نظيفة وتفاعلات سلسة وتصميم بصري جذاب.'
+                    desc: 'يتميز الكافيه بقائمة قهوة مختارة وأجواء بصرية دافئة وجذابة، مع توضيح مواعيد العمل والموقع.'
                 },
                 digitalbank: {
                     title: 'صفحة هبوط بنك رقمي (Digital Bank)',

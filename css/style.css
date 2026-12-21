@@ -1344,6 +1344,22 @@ html[lang="ar"] .category-title {
     text-align: center;
 }
 
+.error-page {
+    width: min(100%, 48rem);
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4rem);
+    text-align: center;
+}
+
+.error-page .section-title {
+    margin-bottom: 1rem;
+}
+
+.error-page .project-desc {
+    max-width: 38rem;
+    margin-inline: auto;
+}
+
 .project-card {
     display: flex;
     flex-direction: column;

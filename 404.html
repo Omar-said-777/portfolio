@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-title-i18n="notFound.title">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | Omar Said</title>
+    <meta name="theme-color" content="#010736" id="meta-theme-color" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/scorpion.png" />
+
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('portfolio-theme');
+                var theme = savedTheme === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', theme);
+                var metaTheme = document.getElementById('meta-theme-color');
+                if (metaTheme) {
+                    metaTheme.setAttribute('content', theme === 'light' ? '#EBE2CC' : '#010736');
+                }
+                var savedLang = localStorage.getItem('portfolio-lang');
+                var lang = savedLang === 'ar' ? 'ar' : 'en';
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+    <div class="ambient-layer" aria-hidden="true">
+        <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+        <div class="ambient-orb ambient-orb--one"></div>
+        <div class="ambient-orb ambient-orb--two"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="index.html#home" class="brand" aria-label="Omar Said — Home">
+                <span class="brand-mark">OS</span>
+                <span class="brand-name">Omar Said</span>
+            </a>
+
+            <div class="header-controls">
+                <button type="button" id="lang-toggle" class="control-pill lang-toggle"
+                    aria-label="Switch language to Arabic" data-i18n-aria="a11y.toggleLanguage">
+                    <span class="lang-option" data-lang-code="en">EN</span>
+                    <span class="lang-divider" aria-hidden="true">/</span>
+                    <span class="lang-option" data-lang-code="ar">AR</span>
+                </button>
+                <button type="button" id="theme-toggle" class="control-icon theme-toggle"
+                    aria-label="Switch to light mode" data-i18n-aria="a11y.toggleTheme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41-1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="section error-section">
+            <div class="container">
+                <div class="error-page surface-card reveal-item">
+                    <p class="section-label">404</p>
+                    <h1 class="section-title" data-i18n="notFound.title">Page Not Found</h1>
+                    <p class="project-desc" data-i18n="notFound.message">
+                        We couldn't find the page you're looking for. It may have moved or no longer exists.
+                    </p>
+                    <a href="index.html" class="btn btn-primary" data-i18n="projects.backHome">Back to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/animations.js"></script>
+    <script defer src="js/main.js"></script>
+</body>
+
+</html>
