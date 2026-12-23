@@ -31,7 +31,44 @@
                 projects: 'Projects',
                 testimonials: 'Testimonials',
                 services: 'Services',
+                pricing: 'Packages',
                 contact: 'Get In Touch'
+            },
+            pricing: {
+                label: 'PRICING',
+                title: 'Packages',
+                recommended: 'RECOMMENDED',
+                cta: 'Start a Project',
+                landing: {
+                    title: 'Landing Page',
+                    delivery: 'Delivery in 2-4 days',
+                    description: 'One focused page that presents your business and turns visitors into enquiries.',
+                    feature1: 'One page, built mobile-first',
+                    feature2: 'Contact form',
+                    feature3: 'Two rounds of revisions'
+                },
+                business: {
+                    title: 'Business Site',
+                    delivery: 'Delivery in 4-7 days',
+                    description: 'A full site for a business that needs room to grow: pages, structure, and a clear way to order or get in touch.',
+                    feature1: '4-5 pages',
+                    feature2: 'Menu or services structure',
+                    feature3: 'WhatsApp ordering or contact',
+                    feature4: 'SEO basics',
+                    feature5: 'Two rounds of revisions'
+                },
+                custom: {
+                    title: 'Custom Build',
+                    delivery: 'Delivery in 1-2 weeks',
+                    description: 'An app-like build with real functionality: dashboards, data, and features written for how you work.',
+                    feature1: 'Built with React',
+                    feature2: 'Dashboard or database',
+                    feature3: 'Custom features',
+                    feature4: 'Four rounds of revisions'
+                },
+                footerQuestion: 'Not sure which one fits?',
+                footerDescription: 'Tell me about the project and I will point you to the right package. All prices are in EGP.',
+                footerLink: 'Discuss a Project'
             },
             notFound: {
                 title: 'Page Not Found',
@@ -247,7 +284,44 @@
                 projects: 'المشاريع',
                 testimonials: 'آراء العملاء',
                 services: 'الخدمات',
+                pricing: 'الباقات',
                 contact: 'تواصل معي'
+            },
+            pricing: {
+                label: 'الأسعار',
+                title: 'الباقات',
+                recommended: 'موصى بها',
+                cta: 'ابدأ مشروعك',
+                landing: {
+                    title: 'صفحة هبوط',
+                    delivery: 'التسليم خلال 2-4 أيام',
+                    description: 'صفحة واحدة مركزة تعرض نشاطك التجاري وتحول الزوار إلى استفسارات.',
+                    feature1: 'صفحة واحدة مصممة للموبايل أولًا',
+                    feature2: 'نموذج تواصل',
+                    feature3: 'جولتان من التعديلات'
+                },
+                business: {
+                    title: 'موقع أعمال',
+                    delivery: 'التسليم خلال 4-7 أيام',
+                    description: 'موقع متكامل لنشاط تجاري يحتاج إلى مساحة للنمو: صفحات وهيكل واضح وطريقة سهلة للطلب أو التواصل.',
+                    feature1: '4-5 صفحات',
+                    feature2: 'تنظيم للقائمة أو الخدمات',
+                    feature3: 'الطلب عبر واتساب أو التواصل',
+                    feature4: 'أساسيات تحسين محركات البحث',
+                    feature5: 'جولتان من التعديلات'
+                },
+                custom: {
+                    title: 'تطوير مخصص',
+                    delivery: 'التسليم خلال أسبوع إلى أسبوعين',
+                    description: 'تنفيذ يشبه التطبيقات بخصائص فعلية: لوحات تحكم وبيانات وميزات مصممة خصيصًا لطريقة عملك.',
+                    feature1: 'مبني باستخدام React',
+                    feature2: 'لوحة تحكم أو قاعدة بيانات',
+                    feature3: 'ميزات مخصصة',
+                    feature4: 'أربع جولات من التعديلات'
+                },
+                footerQuestion: 'غير متأكد أي باقة تناسبك؟',
+                footerDescription: 'أخبرني عن مشروعك وسأرشدك إلى الباقة الأنسب. جميع الأسعار بالجنيه المصري.',
+                footerLink: 'ناقش مشروعك'
             },
             notFound: {
                 title: 'الصفحة غير موجودة',

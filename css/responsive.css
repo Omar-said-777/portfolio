@@ -27,6 +27,10 @@
     .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* Tablet Portrait & Small Laptops (<= 960px) */
@@ -107,8 +111,19 @@
 
     .projects-grid,
     .services-grid,
+    .pricing-grid,
     .form-row-two {
         grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+        min-height: 520px;
+        padding: 1.6rem;
+    }
+
+    .pricing-footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .project-footer {
