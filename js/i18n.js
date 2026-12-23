@@ -39,17 +39,21 @@
                 title: 'Packages',
                 recommended: 'RECOMMENDED',
                 cta: 'Start a Project',
+                from: 'From',
+                terms: 'Prices cover design and build only. Domain, hosting, stock photos and content writing are quoted separately.',
                 landing: {
                     title: 'Landing Page',
-                    delivery: 'Delivery in 2-4 days',
+                    delivery: 'Delivery in 2–4 days',
                     description: 'One focused page that presents your business and turns visitors into enquiries.',
                     feature1: 'One page, built mobile-first',
                     feature2: 'Contact form',
-                    feature3: 'Two rounds of revisions'
+                    feature3: 'Delivered live on your domain',
+                    feature4: 'Basic on-page SEO',
+                    feature5: 'Two rounds of revisions'
                 },
                 business: {
                     title: 'Business Site',
-                    delivery: 'Delivery in 4-7 days',
+                    delivery: 'Delivery in 4–7 days',
                     description: 'A full site for a business that needs room to grow: pages, structure, and a clear way to order or get in touch.',
                     feature1: '4-5 pages',
                     feature2: 'Menu or services structure',
@@ -59,7 +63,7 @@
                 },
                 custom: {
                     title: 'Custom Build',
-                    delivery: 'Delivery in 1-2 weeks',
+                    delivery: 'Delivery in 1–2 weeks',
                     description: 'An app-like build with real functionality: dashboards, data, and features written for how you work.',
                     feature1: 'Built with React',
                     feature2: 'Dashboard or database',
@@ -292,17 +296,21 @@
                 title: 'الباقات',
                 recommended: 'موصى بها',
                 cta: 'ابدأ مشروعك',
+                from: 'ابتداءً من',
+                terms: 'تشمل الأسعار التصميم والتنفيذ فقط. تُسعّر النطاقات والاستضافة والصور الجاهزة وكتابة المحتوى بشكل منفصل.',
                 landing: {
                     title: 'صفحة هبوط',
-                    delivery: 'التسليم خلال 2-4 أيام',
+                    delivery: 'التسليم خلال \u20662–4\u2069 أيام',
                     description: 'صفحة واحدة مركزة تعرض نشاطك التجاري وتحول الزوار إلى استفسارات.',
                     feature1: 'صفحة واحدة مصممة للموبايل أولًا',
                     feature2: 'نموذج تواصل',
-                    feature3: 'جولتان من التعديلات'
+                    feature3: 'تسليم الموقع منشورًا على نطاقك',
+                    feature4: 'أساسيات تحسين محركات البحث داخل الصفحة',
+                    feature5: 'جولتان من التعديلات'
                 },
                 business: {
                     title: 'موقع أعمال',
-                    delivery: 'التسليم خلال 4-7 أيام',
+                    delivery: 'التسليم خلال \u20664–7\u2069 أيام',
                     description: 'موقع متكامل لنشاط تجاري يحتاج إلى مساحة للنمو: صفحات وهيكل واضح وطريقة سهلة للطلب أو التواصل.',
                     feature1: '4-5 صفحات',
                     feature2: 'تنظيم للقائمة أو الخدمات',
@@ -312,7 +320,7 @@
                 },
                 custom: {
                     title: 'تطوير مخصص',
-                    delivery: 'التسليم خلال أسبوع إلى أسبوعين',
+                    delivery: 'التسليم خلال \u20661–2\u2069 أسبوع',
                     description: 'تنفيذ يشبه التطبيقات بخصائص فعلية: لوحات تحكم وبيانات وميزات مصممة خصيصًا لطريقة عملك.',
                     feature1: 'مبني باستخدام React',
                     feature2: 'لوحة تحكم أو قاعدة بيانات',

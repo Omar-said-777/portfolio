@@ -57,6 +57,22 @@
         var form = document.getElementById('contact-form');
         if (!form) return;
 
+        document.querySelectorAll('.pricing-cta[data-package]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var subjectInput = document.getElementById('contact-subject');
+                var contactSection = document.getElementById('contact');
+                if (!subjectInput || !contactSection) return;
+
+                subjectInput.value = button.getAttribute('data-package');
+                setFieldError('contact-subject', 'contact-subject-error', '');
+                if (window.location.hash === '#contact') {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.location.hash = 'contact';
+                }
+            });
+        });
+
         form.addEventListener('submit', function (event) {
             event.preventDefault();
             clearFormStatus();

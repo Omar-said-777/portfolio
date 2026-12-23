@@ -1916,6 +1916,17 @@ html[lang="ar"] .pricing-price {
     direction: ltr;
 }
 
+html[lang="ar"] .pricing-price--starting {
+    direction: rtl;
+}
+
+.pricing-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    direction: ltr;
+}
+
 .pricing-amount {
     font-family: var(--font-serif-en);
     font-size: clamp(2.15rem, 2.7vw, 2.65rem);
@@ -1933,8 +1944,14 @@ html[lang="ar"] .pricing-price {
     letter-spacing: 0.04em;
 }
 
+.pricing-from {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
 .pricing-previous {
-    margin-left: auto;
     color: var(--text-muted);
     font-family: var(--font-serif-en);
     font-size: 1.1rem;
@@ -1942,10 +1959,6 @@ html[lang="ar"] .pricing-price {
     text-decoration-color: var(--text-muted);
     text-decoration-thickness: 1px;
     white-space: nowrap;
-}
-
-html[lang="ar"] .pricing-previous {
-    margin-left: 0;
 }
 
 .pricing-delivery {
@@ -2005,9 +2018,12 @@ html[lang="ar"] .pricing-previous {
     border-radius: 999px;
     background: transparent;
     color: var(--text-primary);
+    font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
+    line-height: inherit;
     text-align: center;
+    cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -2029,6 +2045,14 @@ html[lang="ar"] .pricing-previous {
 .pricing-cta:focus-visible,
 .pricing-footer-link:focus-visible {
     outline-color: var(--accent);
+}
+
+.pricing-terms {
+    margin-top: 1.15rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: center;
 }
 
 .pricing-footer-bar {

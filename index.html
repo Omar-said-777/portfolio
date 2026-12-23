@@ -1116,7 +1116,7 @@
                                 <circle cx="12" cy="12" r="9"></circle>
                                 <path d="M12 7v5l3 2"></path>
                             </svg>
-                            <span data-i18n="pricing.landing.delivery">Delivery in 2-4 days</span>
+                            <span data-i18n="pricing.landing.delivery">Delivery in 2–4 days</span>
                         </p>
                         <p class="pricing-description" data-i18n="pricing.landing.description">
                             One focused page that presents your business and turns visitors into enquiries.
@@ -1141,10 +1141,25 @@
                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="m5 12 4 4L19 6"></path>
                                 </svg>
-                                <span data-i18n="pricing.landing.feature3">Two rounds of revisions</span>
+                                <span data-i18n="pricing.landing.feature3">Delivered live on your domain</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m5 12 4 4L19 6"></path>
+                                </svg>
+                                <span data-i18n="pricing.landing.feature4">Basic on-page SEO</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m5 12 4 4L19 6"></path>
+                                </svg>
+                                <span data-i18n="pricing.landing.feature5">Two rounds of revisions</span>
                             </li>
                         </ul>
-                        <a href="#contact" class="pricing-cta" data-i18n="pricing.cta">Start a Project</a>
+                        <button type="button" class="pricing-cta" data-package="Landing Page package"
+                            data-i18n="pricing.cta">Start a Project</button>
                     </article>
 
                     <article class="pricing-card pricing-card--recommended">
@@ -1174,7 +1189,7 @@
                                 <circle cx="12" cy="12" r="9"></circle>
                                 <path d="M12 7v5l3 2"></path>
                             </svg>
-                            <span data-i18n="pricing.business.delivery">Delivery in 4-7 days</span>
+                            <span data-i18n="pricing.business.delivery">Delivery in 4–7 days</span>
                         </p>
                         <p class="pricing-description" data-i18n="pricing.business.description">
                             A full site for a business that needs room to grow: pages, structure, and a clear way to
@@ -1217,8 +1232,9 @@
                                 <span data-i18n="pricing.business.feature5">Two rounds of revisions</span>
                             </li>
                         </ul>
-                        <a href="#contact" class="pricing-cta pricing-cta--primary"
-                            data-i18n="pricing.cta">Start a Project</a>
+                        <button type="button" class="pricing-cta pricing-cta--primary"
+                            data-package="Business Site package"
+                            data-i18n="pricing.cta">Start a Project</button>
                     </article>
 
                     <article class="pricing-card">
@@ -1234,9 +1250,12 @@
                         </div>
                         <h3 class="pricing-card-title" data-i18n="pricing.custom.title">Custom Build</h3>
                         <div class="pricing-price-row">
-                            <p class="pricing-price">
-                                <span class="pricing-amount">5,000</span>
-                                <span class="pricing-currency">EGP</span>
+                            <p class="pricing-price pricing-price--starting">
+                                <span class="pricing-from" data-i18n="pricing.from">From</span>
+                                <span class="pricing-value">
+                                    <span class="pricing-amount">5,000</span>
+                                    <span class="pricing-currency">EGP</span>
+                                </span>
                             </p>
                         </div>
                         <p class="pricing-delivery">
@@ -1245,7 +1264,7 @@
                                 <circle cx="12" cy="12" r="9"></circle>
                                 <path d="M12 7v5l3 2"></path>
                             </svg>
-                            <span data-i18n="pricing.custom.delivery">Delivery in 1-2 weeks</span>
+                            <span data-i18n="pricing.custom.delivery">Delivery in 1–2 weeks</span>
                         </p>
                         <p class="pricing-description" data-i18n="pricing.custom.description">
                             An app-like build with real functionality: dashboards, data, and features written for how
@@ -1281,9 +1300,14 @@
                                 <span data-i18n="pricing.custom.feature4">Four rounds of revisions</span>
                             </li>
                         </ul>
-                        <a href="#contact" class="pricing-cta" data-i18n="pricing.cta">Start a Project</a>
+                        <button type="button" class="pricing-cta" data-package="Custom Build package"
+                            data-i18n="pricing.cta">Start a Project</button>
                     </article>
                 </div>
+
+                <p class="pricing-terms" data-i18n="pricing.terms">
+                    Prices cover design and build only. Domain, hosting, stock photos and content writing are quoted separately.
+                </p>
 
                 <div class="pricing-footer-bar">
                     <p class="pricing-footer-copy">
@@ -1474,6 +1498,7 @@
                 <a href="#projects" data-i18n="nav.projects">Projects</a>
                 <a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a>
                 <a href="#services" data-i18n="nav.services">Services</a>
+                <a href="#pricing" data-i18n="nav.pricing">Packages</a>
                 <a href="#contact" data-i18n="nav.contact">Get In Touch</a>
             </nav>
         </div>
